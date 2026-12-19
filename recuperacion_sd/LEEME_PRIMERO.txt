@@ -1,0 +1,31 @@
+RECUPERAR LA MEMORIA DEL DRONE - LEER PRIMERO
+
+1. Ya mismo: no uses esa microSD para nada (no grabes ni la formatees).
+   Lo nuevo puede tapar lo que quieres recuperar.
+
+2. Instala la app de Claude en tu computador (claude.ai/download)
+   y entra a la seccion "Code".
+
+3. Abre el archivo PARA_COMPARTIR.md y ve a la parte
+   "Si es un drone DJI".
+
+4. Copia el mensaje que esta ahi, completa lo que va entre corchetes
+   (modelo del drone, que paso, fecha) y pegalo en Claude.
+   Claude te guia paso a paso.
+
+Ten a la mano:
+- Un disco con espacio libre de al menos el doble del tamano de la tarjeta.
+- Un video bueno del mismo drone (por si hay que reparar los recuperados).
+
+Que hay en esta carpeta:
+- PARA_COMPARTIR.md        Guia y mensajes listos para pegar en Claude
+- RESUMEN_SESION.md        Como se recupero con exito una tarjeta Sony
+- README.md                Instrucciones de los programas
+- recuperar_sd.py          Copia la tarjeta y busca fotos y videos
+- reparar_videos_sony.py   Repara videos que no se abren (hecho para Sony)
+- diagnostico_videos.py    Diagnostico de videos en la tarjeta
+- recuperar_mac.command    Asistente para Mac
+- pruebas/                 Pruebas automaticas
+
+Todo esta tambien en:
+https://github.com/JairAgapito/ENSAYO/tree/claude/sd-card-data-recovery-w3fd4w/recuperacion_sd
