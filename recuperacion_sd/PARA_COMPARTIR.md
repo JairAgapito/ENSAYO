@@ -46,6 +46,41 @@ completa de la tarjeta (sin escribir en ella) y después recuperar desde esa cop
 
 Completa lo que va entre corchetes antes de enviarlo.
 
+## 3b. Si es un drone DJI
+
+DJI graba videos **MP4/MOV** (H.264 o H.265), fotos **JPG** y fotos RAW **DNG**. Además, junto a cada video crea una copia pequeña (**.LRF**) para verla en el celular, y un archivo de datos de vuelo (**.SRT**).
+
+Para la búsqueda, indica estos tipos (por defecto el programa busca formatos Sony):
+
+```
+python3 recuperar_sd.py recuperar tarjeta.img --salida recuperados --tipos mp4,mov,jpg,dng
+```
+
+Las copias .LRF también son videos MP4, así que pueden salir mezcladas con los videos buenos. Se distinguen por su tamaño: son mucho más pequeñas.
+
+Mensaje para pegar en Claude en el caso de un DJI:
+
+```
+Necesito recuperar videos y fotos de la microSD de mi drone DJI [modelo, por ejemplo Mini 4 Pro].
+[Se borraron / se formateó la tarjeta] el día [fecha]. ¿Grabé algo después? [sí / no]
+
+Ya existen herramientas hechas para esto en este repositorio público:
+https://github.com/JairAgapito/ENSAYO/tree/claude/sd-card-data-recovery-w3fd4w/recuperacion_sd
+Lee primero RESUMEN_SESION.md, README.md, recuperar_sd.py y reparar_videos_sony.py.
+
+Plan:
+1. Hacer una copia completa de la tarjeta con recuperar_sd.py (comando "imagen"), sin escribir en ella.
+2. Buscar en la copia con --tipos mp4,mov,jpg,dng.
+3. Si los videos salen pero no se abren, adaptar reparar_videos_sony.py a mi drone. Está hecho para
+   Sony (detecta cada fotograma por la marca AUD de H.264, "00 00 00 02 09"); un DJI puede usar
+   H.265 o no tener esa marca. Usa como modelo este video bueno del mismo drone: [ruta al video].
+   Ten en cuenta que DJI graba a la vez la copia .LRF, que puede intercalarse con el video en la tarjeta.
+
+Mi computador es [Mac / Windows]. Guíame paso a paso, en español y sin términos técnicos.
+```
+
+Completa lo que va entre corchetes. El video bueno de modelo tiene que ser del **mismo drone** y grabado con la **misma resolución y fotogramas por segundo**.
+
 ## 4. Resumen de cómo funciona
 
 1. **Copia de la tarjeta:** `recuperar_sd.py imagen` copia la tarjeta completa a un archivo `tarjeta.img`, solo leyendo. Desde ahí, la tarjeta ya no se toca.
